@@ -132,7 +132,6 @@
                   <li v-if="form.workExperience">{{ form.workExperience.split('\n')[0] || '—' }}</li>
                   <li v-else>—</li>
                   <li v-if="form.workExperience && form.workExperience.split('\n').length > 1">{{ form.workExperience.split('\n')[1] }}</li>
-                  <li v-if="form.projectExperience">{{ form.projectExperience.split('\n')[0] }}</li>
                 </ul>
               </div>
             </div>
