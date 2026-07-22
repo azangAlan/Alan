@@ -16,6 +16,6 @@ public class ChatMessages {
 
     @Id
     private ObjectId id;// _id字段,唯一标识
-    private int messageId; // 聊天记录ID
+    private String memoryId; // 聊天记录ID（复合键：userId_conversationId，支持多用户多会话）
     private String content;  //存储当前聊天记录列表的json字符串
 }

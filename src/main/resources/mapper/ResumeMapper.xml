@@ -12,12 +12,12 @@
     </select>
 
     <insert id="addResume" parameterType="com.qcby.springbootmybatis.entity.Resume">
-        insert into resume(userId,name,age,sex,phone,email,address,education,school,workExperience,projectExperience,skill,hobby,createdAt,updatedAt)
-        values(#{userId},#{name},#{age},#{sex},#{phone},#{email},#{address},#{education},#{school},#{workExperience},#{projectExperience},#{skill},#{hobby},NOW(),NOW())
+        insert into resume(userId,name,age,sex,phone,email,address,education,school,majorCourses,workExperience,projectExperience,skill,hobby,createdAt,updatedAt)
+        values(#{userId},#{name},#{age},#{sex},#{phone},#{email},#{address},#{education},#{school},#{majorCourses},#{workExperience},#{projectExperience},#{skill},#{hobby},NOW(),NOW())
     </insert>
 
     <update id="updateResume" parameterType="com.qcby.springbootmybatis.entity.Resume">
-        update resume set name=#{name},age=#{age},sex=#{sex},phone=#{phone},email=#{email},address=#{address},education=#{education},school=#{school},workExperience=#{workExperience},projectExperience=#{projectExperience},skill=#{skill},hobby=#{hobby},updatedAt=NOW() where id=#{id}
+        update resume set name=#{name},age=#{age},sex=#{sex},phone=#{phone},email=#{email},address=#{address},education=#{education},school=#{school},majorCourses=#{majorCourses},workExperience=#{workExperience},projectExperience=#{projectExperience},skill=#{skill},hobby=#{hobby},updatedAt=NOW() where id=#{id}
     </update>
 
     <delete id="deleteResume" parameterType="Integer">

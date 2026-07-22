@@ -3,9 +3,11 @@ package com.qcby.springbootmybatis.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.qcby.springbootmybatis.common.MongoChatMemoryStore;
 import com.qcby.springbootmybatis.dao.ResumeDao;
 import com.qcby.springbootmybatis.dto.JobMatchResult;
 import com.qcby.springbootmybatis.entity.Resume;
+import dev.langchain4j.service.TokenStream;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,26 +18,47 @@ import java.util.List;
 public class AiBizService {
 
     @Autowired
-    private Assistant assistant;
+    private AssistantFactory assistantFactory;
     @Autowired
     private ResumeDao resumeDao;
+    @Autowired
+    private MongoChatMemoryStore mongoChatMemoryStore;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    //方法1，聊天
-    public String chat(Integer userId, String message) {
-        int memoryId = (userId==null) ? 0:userId;
-        return assistant.chat(memoryId, message);//直接转发，记忆由 MongoDB 管
+    // 构造复合记忆ID：userId_conversationId
+    // 这样不同用户天然隔离，同一用户的不同对话也天然隔离（为后续多对话/智能体/换模型铺路）
+    public String buildMemoryId(Integer userId, String conversationId) {
+        String uid = (userId == null) ? "0" : String.valueOf(userId);
+        String cid = (conversationId == null || conversationId.isBlank()) ? "default" : conversationId;
+        return uid + "_" + cid;
     }
 
-    //方法2：简历优化
+    //方法1，聊天（支持指定模型，为空则用默认模型）
+    public String chat(Integer userId, String conversationId, String message, String model) {
+        String memoryId = buildMemoryId(userId, conversationId);
+        return assistantFactory.getAssistant(model).chat(memoryId, message);//直接转发，记忆由 MongoDB 管
+    }
+
+    //方法1.5，流式聊天（SSE）
+    public TokenStream streamChat(Integer userId, String conversationId, String message, String model) {
+        String memoryId = buildMemoryId(userId, conversationId);
+        return assistantFactory.getAssistant(model).stream(memoryId, message);
+    }
+
+    // 删除聊天方法：指定用户指定会话的全部记忆
+    public void deleteConversation(Integer userId, String conversationId) {
+        mongoChatMemoryStore.deleteMessages(buildMemoryId(userId, conversationId));
+    }
+
+    //方法2：简历优化（使用默认模型）
     public String optimizeResume(String content,String type) {
 
         String prompt = "你是一位专业的简历优化顾问。\n优化方向：" + type + "\n请优化以下简历内容：\n" + content;
-        return assistant.chatNoMemory(prompt);  //无记忆对话
+        return assistantFactory.getAssistant(null).chatNoMemory(prompt);  //无记忆对话
     }
 
-    //方法3：岗位匹配
+    //方法3：岗位匹配（使用默认模型）
     public List<JobMatchResult> matchJob(String keyword, String salary, String city, Integer userId){
         String resumeText=buildResumeText(userId);
 
@@ -50,7 +73,7 @@ public class AiBizService {
                 "关键词：" + keyword + "\n" +
                 "期望薪资：" + salary + "\n" +
                 "期望城市：" + city;
-        String raw =assistant.chatNoMemory(prompt);
+        String raw =assistantFactory.getAssistant(null).chatNoMemory(prompt);
         return praseJobs(raw);
 
     }
@@ -99,10 +122,4 @@ public class AiBizService {
             return new ArrayList<>();
         }
     }
-
-
-
-
-
-
-        }
+}

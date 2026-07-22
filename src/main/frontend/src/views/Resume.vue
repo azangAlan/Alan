@@ -66,6 +66,9 @@
             <el-form-item label="毕业学校" prop="school">
               <el-input v-model="form.school" placeholder="请输入毕业院校" />
             </el-form-item>
+            <el-form-item label="主修课程" prop="majorCourses">
+              <el-input v-model="form.majorCourses" type="textarea" :rows="2" placeholder="填写主修课程，如：数据结构、计算机网络、操作系统…" />
+            </el-form-item>
 
             <el-divider content-position="left">经历信息</el-divider>
             <el-form-item label="工作经历" prop="workExperience">
@@ -119,7 +122,7 @@
               <div class="rp-section-bar"><span class="rp-icon">&#128218;</span> 教育背景</div>
               <div class="rp-section-body">
                 <div class="rp-timeline-head"><span>— — ~ 现在</span><span>{{ form.school || '学校' }}</span><span>{{ form.education || '专业' }}</span></div>
-                <p class="rp-text">{{ form.skill ? `主修课程：${form.skill}` : '—' }}</p>
+                <p class="rp-text"><span class="rp-courses-label">主修课程：</span>{{ form.majorCourses || '—' }}</p>
               </div>
             </div>
 
@@ -245,6 +248,7 @@ const defaultForm = () => ({
   address: '',
   education: '',
   school: '',
+  majorCourses: '',
   workExperience: '',
   projectExperience: '',
   skill: '',
@@ -567,6 +571,7 @@ function resetForm() {
   font-size: 13.5px;
 }
 .rp-text { margin: 0; white-space: pre-line; }
+.rp-courses-label { color: #666; }
 
 /* ---- 时间线头部 ---- */
 .rp-timeline-head {

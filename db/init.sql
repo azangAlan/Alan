@@ -6,8 +6,8 @@ CREATE DATABASE IF NOT EXISTS login_demo
 USE login_demo;
 
 CREATE TABLE IF NOT EXISTS user (
-                                    id       INT AUTO_INCREMENT PRIMARY KEY,
-                                    username VARCHAR(100) NOT NULL,
+    id   INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL,
     password VARCHAR(100) NOT NULL
     );
 
@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS resume (
     address            VARCHAR(255),
     education          VARCHAR(100),
     school             VARCHAR(100),
+    majorCourses       TEXT,
     workExperience     TEXT,
     projectExperience  TEXT,
     skill              TEXT,

@@ -15,6 +15,7 @@ public class Resume {
     private String skill;
     private String hobby;
     private String school;
+    private String majorCourses; // 主修课程
     private String createdAt;
     private String updatedAt;
 
@@ -148,6 +149,14 @@ public class Resume {
 
     public void setSchool(String school) {
         this.school = school;
+    }
+
+    public String getMajorCourses() {
+        return majorCourses;
+    }
+
+    public void setMajorCourses(String majorCourses) {
+        this.majorCourses = majorCourses;
     }
 
     public String getCreatedAt() {
