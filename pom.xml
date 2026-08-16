@@ -6,81 +6,92 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>3.5.16</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/>
     </parent>
     <groupId>com.qcby</groupId>
-    <artifactId>SpringBootMybatis</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>SpringBootMybatis</name>
-    <description>SpringBootMybatis</description>
-
+    <artifactId>industrial-agent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>industrial-agent</name>
+    <description>Industrial Grade AI Agent Framework</description>
 
     <properties>
         <java.version>17</java.version>
+        <langchain4j.version>1.15.0-beta25</langchain4j.version>
     </properties>
 
-
     <dependencies>
+        <!-- ==================== Spring Boot Web 核心 ==================== -->
+        <!-- Spring Boot Web 基础框架：提供 REST API 支持、Servlet 容器、请求处理等 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter</artifactId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-
+        
+        <!-- Spring WebFlux：提供响应式编程支持，用于 SSE 流式输出（Server-Sent Events） -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
+            <artifactId>spring-boot-starter-webflux</artifactId>
         </dependency>
 
+        <!-- ==================== 数据库相关 ==================== -->
+        <!-- MyBatis Spring Boot 整合：ORM 框架，用于 MySQL 数据访问 -->
         <dependency>
             <groupId>org.mybatis.spring.boot</groupId>
             <artifactId>mybatis-spring-boot-starter</artifactId>
             <version>3.0.3</version>
         </dependency>
-        <!--mysql驱动器-->
+        
+        <!-- MySQL 驱动：连接 MySQL 数据库的 JDBC 驱动 -->
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.27</version> <!-- 使用具体的版本号，例如 8.0.27 -->
+            <version>8.0.27</version>
         </dependency>
-
-        <!--加载web-->
+        
+        <!-- PostgreSQL 驱动：连接 PostgreSQL 数据库（预留，用于 PgVector 向量检索） -->
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.3</version>
         </dependency>
 
-
-        <!-- 接入阿里云百炼平台 -->
-        <dependency>
-            <groupId>dev.langchain4j</groupId>
-            <artifactId>langchain4j-community-dashscope-spring-boot-starter</artifactId>
-            <version>1.15.0-beta25</version>
-        </dependency>
-
-        <!-- 接入 DeepSeek（OpenAI 兼容协议） -->
-        <dependency>
-            <groupId>dev.langchain4j</groupId>
-            <artifactId>langchain4j-open-ai-spring-boot-starter</artifactId>
-            <version>1.15.0-beta25</version>
-        </dependency>
-
-
-        <!--langchain4j高级功能-->
-        <dependency>
-            <groupId>dev.langchain4j</groupId>
-            <artifactId>langchain4j-spring-boot-starter</artifactId>
-            <version>1.15.0-beta25</version>
-        </dependency>
-
-
-        <!-- Spring Boot Starter Data MongoDB -->
+        <!-- ==================== NoSQL 数据库 ==================== -->
+        <!-- Spring Data MongoDB：MongoDB 数据访问框架，用于长期记忆存储 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
+        
+        <!-- Spring Data Redis：Redis 数据访问框架，用于短期记忆、实体记忆、限流缓存 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
 
-        <!--lombok-->
+        <!-- ==================== LangChain4j AI 框架 ==================== -->
+        <!-- LangChain4j Spring Boot Starter：核心 AI 框架，提供 Agent 基础能力 -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-spring-boot-starter</artifactId>
+            <version>${langchain4j.version}</version>
+        </dependency>
+        
+        <!-- LangChain4j OpenAI 兼容协议：支持 DeepSeek 等 OpenAI 兼容模型 -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-open-ai-spring-boot-starter</artifactId>
+            <version>${langchain4j.version}</version>
+        </dependency>
+        
+        <!-- LangChain4j 阿里云百炼/通义千问：支持 Qwen 系列模型 -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-community-dashscope-spring-boot-starter</artifactId>
+            <version>${langchain4j.version}</version>
+        </dependency>
+
+        <!-- ==================== 工具类 ==================== -->
+        <!-- Lombok：简化 Java 类编写，自动生成 getter/setter/constructor 等 -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -88,17 +99,113 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- ==================== 文档解析 ==================== -->
+        <!-- Apache Tika：通用文档解析，支持 PDF/Word/Excel/HTML 等格式提取纯文本 -->
+        <dependency>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-core</artifactId>
+            <version>2.9.2</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-parsers-standard-package</artifactId>
+            <version>2.9.2</version>
+        </dependency>
+
+        <!-- ==================== JWT & 安全 ==================== -->
+        <!-- JJWT API：JWT 令牌生成与验证核心接口 -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.12.6</version>
+        </dependency>
+        <!-- JJWT 实现：运行时提供 JWT 编解码实现 -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- JJWT Jackson：运行时提供 JSON 序列化支持 -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.12.6</version>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- Spring Security Crypto：BCryptPasswordEncoder 密码加密 -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-crypto</artifactId>
+        </dependency>
+
+
+        <!-- ==================== 测试 ==================== -->
+        <!-- Spring Boot Test：测试框架，包含 JUnit、MockMvc 等 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+
+
     </dependencies>
 
-
-
     <build>
+        <!-- 默认工作区路径：Java 代码在 /src/main/java, 前端源码在 /src/main/frontend -->
         <plugins>
+            <!-- ★ 前端构建插件：mvn package 时自动安装 Node + 装依赖 + Vite 构建到 resources/static -->
+            <plugin>
+                <groupId>com.github.eirslett</groupId>
+                <artifactId>frontend-maven-plugin</artifactId>
+                <version>1.15.0</version>
+                <configuration>
+                    <workingDirectory>src/main/frontend</workingDirectory>
+                    <installDirectory>target</installDirectory>
+                    <!-- 复用系统已装的 Node/npm，避免重复下载；如果本地没有再让它下载 -->
+                    <nodeVersion>v22.14.0</nodeVersion>
+                </configuration>
+                <executions>
+                    <!-- 1) 需要时下载 Node（有系统 Node 就跳过） -->
+                    <execution>
+                        <id>install-node-and-npm</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>install-node-and-npm</goal>
+                        </goals>
+                    </execution>
+                    <!-- 2) npm install（有 node_modules 且 package.json 没变时很快） -->
+                    <execution>
+                        <id>npm install</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>npm</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>install</arguments>
+                        </configuration>
+                    </execution>
+                    <!-- 3) npm run build → 输出到 ../resources/static -->
+                    <execution>
+                        <id>npm run build</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>npm</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>run build</arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Spring Boot Maven 插件：打包可执行 Jar、热部署等 -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-
 </project>

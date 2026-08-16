@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qcby.agent.mapper.MemorySyncMapper">
+
+    <resultMap id="MemorySyncMap" type="com.qcby.agent.entity.MemorySync">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="sessionId" column="session_id"/>
+        <result property="conversationId" column="conversation_id"/>
+        <result property="memoryType" column="memory_type"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <insert id="insertRecord">
+        INSERT INTO memory_sync (user_id, session_id, conversation_id, memory_type, created_at)
+        VALUES (#{userId}, #{sessionId}, #{conversationId}, #{memoryType}, #{createdAt})
+    </insert>
+
+    <delete id="deleteByUserAndConversation">
+        DELETE FROM memory_sync
+        WHERE user_id = #{userId}
+          AND (
+            (conversation_id IS NULL AND #{conversationId} IS NULL)
+            OR conversation_id = #{conversationId}
+            OR session_id LIKE CONCAT(#{userId}, '_', #{conversationId}, '%')
+          )
+    </delete>
+
+    <delete id="deleteByUserId">
+        DELETE FROM memory_sync WHERE user_id = #{userId}
+    </delete>
+
+</mapper>

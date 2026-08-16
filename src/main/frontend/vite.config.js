@@ -9,19 +9,26 @@ export default defineConfig({
       '@': resolve(__dirname, 'src')
     }
   },
+  // ★ 生产构建：输出到后端 Spring Boot 的 static 目录
+  // 这样后端启动后直接托管前端，不用单独起 Nginx/Vite
+  build: {
+    outDir: resolve(__dirname, '../resources/static'),
+    emptyOutDir: true,
+    assetsDir: 'assets'
+  },
   server: {
     port: 5173,
+    host: '0.0.0.0', // 开发模式也允许局域网访问
     proxy: {
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
         // ★★★ 关键修复：彻底禁用代理对 SSE 的缓冲 ★★★
         configure: (proxy) => {
           // 拦截代理响应：SSE 流必须实时转发，禁止任何层缓冲
           proxy.on('proxyRes', (proxyRes, req, res) => {
             const ct = proxyRes.headers['content-type'] || ''
-            if (ct.includes('text/event-stream') || (req.url && req.url.includes('/chat/stream'))) {
+            if (ct.includes('text/event-stream')) {
               // ★★ 告诉所有中间件/反向代理不要缓存这条响应 ★★
               proxyRes.headers['cache-control'] = 'no-cache, no-store, must-revalidate'
               proxyRes.headers['pragma'] = 'no-cache'

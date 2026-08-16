@@ -1,0 +1,33 @@
+# ============================================
+# Industrial Agent Redis 初始化脚本
+# 使用方式: redis-cli -p 6379 < init-redis.redis
+# ============================================
+
+# 1. 设置Agent配置
+SET agent:config:max_iterations 10
+SET agent:config:max_messages 20
+SET agent:config:default_model "deepseek-chat"
+
+# 2. 设置限流配置
+SET agent:security:rate_limit:requests_per_minute 60
+
+# 3. 设置内存过期时间（短期记忆TTL：24小时）
+# 实际使用中通过代码设置，这里只是示例
+# SET agent:short_term:session_id "[]" EX 86400
+
+# 4. 查看设置结果
+GET agent:config:max_iterations
+GET agent:config:max_messages
+GET agent:config:default_model
+
+# 5. 查看所有Agent相关键
+KEYS agent:*
+
+# ============================================
+# Redis 数据结构说明
+# ============================================
+# agent:short_term:{sessionId}      -> List    -> 短期会话消息
+# agent:entity:{userId}             -> Hash    -> 用户实体信息
+# agent:rate:limit:{userId}         -> String  -> 限流计数
+# agent:config:{key}                -> String  -> 系统配置
+# ============================================

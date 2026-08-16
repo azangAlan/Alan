@@ -1,6 +1,8 @@
 <template>
   <div id="app">
-    <router-view />
+    <router-view :key="$route.fullPath" v-slot="{ Component }">
+      <component :is="Component" />
+    </router-view>
   </div>
 </template>
 
