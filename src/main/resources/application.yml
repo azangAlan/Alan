@@ -6,7 +6,7 @@ server:
 
 spring:
   application:
-    name: industrial-agent
+    name: lingban-agent
   servlet:
     multipart:
       max-file-size: 20MB
@@ -70,10 +70,10 @@ app:
     # 公开模式：true=任何人可访问（作品集展示用），false=需要API Key
     public-mode: ${AGENT_PUBLIC_MODE:true}
     # API Key 鉴权配置（仅 public-mode=false 时生效）
-    api-key: ${API_KEY:sk-industrial-agent-2026}
+    api-key: ${API_KEY:sk-lingban-agent-2026}
     api-key-header: X-API-Key
     rate-limit:
       requests-per-minute: 60
     # JWT 令牌配置
-    jwt-secret: ${JWT_SECRET:industrial-agent-jwt-secret-please-change-me}
+    jwt-secret: ${JWT_SECRET:lingban-agent-jwt-secret-please-change-me}
     jwt-expire-hours: ${JWT_EXPIRE_HOURS:72}

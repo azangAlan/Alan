@@ -6,7 +6,7 @@
       <header class="sidebar-header" v-show="!sidebarCollapsed">
         <div class="logo">
           <span class="logo-icon">🤖</span>
-          <span class="logo-text">Industrial Agent</span>
+          <span class="logo-text">灵伴 AI</span>
         </div>
         <button class="btn-new-chat" @click="createNewChat">
           <span class="btn-new-icon">＋</span>
@@ -25,16 +25,34 @@
           @click="switchConversation(c.id)"
         >
           <div class="conv-main">
-            <div class="conv-title" v-show="!sidebarCollapsed">{{ c.title || '新对话' }}</div>
+            <template v-if="editingConvId === c.id && !sidebarCollapsed">
+              <input
+                ref="renameInputRef"
+                v-model="editingTitle"
+                class="conv-title-input"
+                @keydown.enter="confirmRename"
+                @keydown.esc="cancelRename"
+                @blur="confirmRename"
+              />
+            </template>
+            <template v-else>
+              <div class="conv-title" v-show="!sidebarCollapsed" @dblclick="startRename(c)">{{ c.title || '新对话' }}</div>
+            </template>
             <div class="conv-title mini-title" v-show="sidebarCollapsed" :title="c.title || '新对话'">💬</div>
             <div class="conv-preview" v-show="!sidebarCollapsed">{{ c.preview || '开始新的对话吧' }}</div>
             <div class="conv-time" v-show="!sidebarCollapsed">{{ formatTime(c.updatedAt) }}</div>
           </div>
           <button
+            class="conv-rename"
+            title="重命名会话"
+            @click.stop="startRename(c)"
+            v-show="!sidebarCollapsed && editingConvId !== c.id"
+          >✏️</button>
+          <button
             class="conv-del"
             title="删除会话"
             @click.stop="deleteConversation(c.id)"
-            v-show="!sidebarCollapsed"
+            v-show="!sidebarCollapsed && editingConvId !== c.id"
           >🗑</button>
         </div>
       </div>
@@ -93,9 +111,9 @@
         <div v-if="isWelcomeState" class="welcome-card">
           <div class="welcome-hero">
             <div class="hero-icon">✨</div>
-            <h1>你好，我是 <span class="brand">Industrial Agent</span></h1>
+            <h1>你好，我是 <span class="brand">灵伴 AI</span></h1>
             <p class="hero-desc">
-              基于 <strong>Java / Spring Boot</strong> 打造的工业级多工具智能助手。<br>
+              基于 <strong>Java / Spring Boot</strong> 打造的通用智能体对话平台。<br>
               支持 <strong>RAG 知识库 · Function Calling 工具调度 · 长短期记忆 · SSE 流式输出</strong>。
             </p>
           </div>
@@ -340,6 +358,9 @@ const conversations = ref([])
 const activeConversationId = ref(null)
 const sidebarCollapsed = ref(false)
 const convListEl = ref(null)
+const editingConvId = ref(null)
+const editingTitle = ref('')
+const renameInputRef = ref(null)
 
 const sortedConversations = computed(() =>
   [...conversations.value].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
@@ -412,6 +433,30 @@ async function deleteConversation(id) {
   if (conversations.value.length === 0) createNewChat()
   else if (activeConversationId.value === id) activeConversationId.value = conversations.value[0].id
   saveAllConversations()
+}
+function startRename(c) {
+  editingConvId.value = c.id
+  editingTitle.value = c.title || '新对话'
+  nextTick(() => {
+    const el = renameInputRef.value
+    if (el) { el.focus(); el.select() }
+  })
+}
+function confirmRename() {
+  const id = editingConvId.value
+  if (!id) return
+  const conv = conversations.value.find(c => c.id === id)
+  if (conv) {
+    const t = editingTitle.value.trim()
+    if (t) conv.title = t
+  }
+  editingConvId.value = null
+  editingTitle.value = ''
+  saveAllConversations()
+}
+function cancelRename() {
+  editingConvId.value = null
+  editingTitle.value = ''
 }
 function formatTime(ts) {
   if (!ts) return ''
@@ -910,6 +955,27 @@ onBeforeUnmount(() => {
   font-size: 15px; line-height: 1;
 }
 .conv-del:hover { color: #ff6b6b; background: rgba(255,107,107,0.1); }
+.conv-rename {
+  background: transparent; border: none;
+  color: #555; cursor: pointer;
+  padding: 2px 6px; border-radius: 4px;
+  font-size: 14px; line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.conv-item:hover .conv-rename { opacity: 1; }
+.conv-rename:hover { color: #409EFF; background: rgba(64,158,255,0.12); }
+.conv-title-input {
+  width: 100%;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid #409EFF;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 13.5px;
+  padding: 3px 6px;
+  outline: none;
+  font-family: inherit;
+}
 
 .sidebar-footer {
   border-top: 1px solid #1a2333;

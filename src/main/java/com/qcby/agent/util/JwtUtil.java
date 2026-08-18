@@ -15,7 +15,7 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    @Value("${app.security.jwt-secret:industrial-agent-default-jwt-secret-key-2026}")
+    @Value("${app.security.jwt-secret:lingban-agent-default-jwt-secret-key-2026}")
     private String jwtSecret;
 
     @Value("${app.security.jwt-expire-hours:24}")

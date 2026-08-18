@@ -7,10 +7,10 @@
       <section class="hero">
         <div class="hero-icon">✨</div>
         <h1 class="hero-title">
-          你好，我是 <span class="brand">Industrial Agent</span>
+          你好，我是 <span class="brand">灵伴 AI</span>
         </h1>
         <p class="hero-desc">
-          基于 <strong>Java / Spring Boot</strong> 打造的工业级多工具智能助手。<br>
+          基于 <strong>Java / Spring Boot</strong> 打造的通用智能体对话平台。<br>
           支持 <strong>RAG 知识库 · Function Calling 工具调度 · 长短期记忆 · SSE 流式输出</strong>。
         </p>
       </section>
@@ -41,8 +41,8 @@
       <section class="arch-intro">
         <h3 class="section-title">🎯 项目简介</h3>
         <p class="section-text">
-          基于 <strong>Java 17 + Spring Boot 3.5</strong> 自研的工业级 ReAct Agent 全链路实现。
-          作品面向招聘场景，支持 <strong>cpolar 公网免 Key 访问</strong>。
+          基于 <strong>Java 17 + Spring Boot 3.5</strong> 自研的通用智能体 ReAct Agent 全链路实现。
+          支持 <strong>RAG 知识库 · 工具调度 · 长短期记忆</strong>，可一键通过 cpolar 公网访问。
         </p>
 
         <h3 class="section-title">🧱 核心模块</h3>

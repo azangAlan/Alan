@@ -1,6 +1,6 @@
-# Industrial Agent
+# 灵伴 AI —— 通用智能体对话平台
 
-一个我自己写的、能跑起来的 AI Agent 项目。后端 Java 17 + Spring Boot 3.5，前端 Vue 3 + Vite，用 LangChain4j 接 DeepSeek / 通义千问，做了 ReAct 推理、Function Calling 工具调度、RAG 知识库、三层记忆、SSE 流式输出这一整套。不是依赖某个 SDK 的 demo 拼装，核心链路是自己实现的。
+一个我自己写的、能跑起来的通用 AI Agent 对话项目。后端 Java 17 + Spring Boot 3.5，前端 Vue 3 + Vite，用 LangChain4j 接 DeepSeek / 通义千问，做了 ReAct 推理、Function Calling 工具调度、RAG 知识库、三层记忆、SSE 流式输出这一整套。不是依赖某个 SDK 的 demo 拼装，核心链路是自己实现的。
 
 > 面试/HR 朋友：**不用注册账号**，打开页面点「HR 访客模式」按钮就能直接体验全部功能，退出后数据自动清理。
 
@@ -9,7 +9,7 @@
 ## 在线演示
 
 - 本机访问：http://localhost:8080
-- 公网演示（cpolar 内网穿透，启动后才有）：
+- 公网演示（cpolar 内网穿透，启动后才有）：见github仓库。
 
 > 公网模式已开启 `public-mode=true`，任何人访问都能用对话功能，不需要 API Key。
 > 知识库管理按钮**只在本机 localhost:8080 访问时显示**，公网访问会自动隐藏，防止他人乱传文档。
@@ -178,7 +178,7 @@ export DASHSCOPE_API_KEY=sk-xxxxxxxx
 
 # 3. 一键构建 + 启动（前端会自动一起打进来）
 mvn package -DskipTests
-java -jar target/industrial-agent-1.0.0-SNAPSHOT.jar
+java -jar target/lingban-agent-1.0.0-SNAPSHOT.jar
 ```
 
 浏览器打开 http://localhost:8080，点「HR 访客模式」直接体验，不用注册。
@@ -263,9 +263,9 @@ cpolar http 8080
 # 打包
 mvn package -DskipTests
 # 上传 jar 到服务器
-scp target/industrial-agent-1.0.0-SNAPSHOT.jar user@server:/opt/
+scp target/lingban-agent-1.0.0-SNAPSHOT.jar user@server:/opt/
 # 服务器上跑
-nohup java -jar industrial-agent-1.0.0-SNAPSHOT.jar > agent.log 2>&1 &
+nohup java -jar lingban-agent-1.0.0-SNAPSHOT.jar > agent.log 2>&1 &
 ```
 
 记得服务器上也配 MySQL/Redis/MongoDB 和 API Key 环境变量。

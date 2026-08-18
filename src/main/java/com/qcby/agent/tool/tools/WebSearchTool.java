@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 /**
  * 联网搜索工具
  *
- * 搜索源优先级（适配国内网络环境 + 工业级要求）：
+ * 搜索源优先级（适配国内网络环境 + 生产级要求）：
  *   1. Tavily API（优先）—— 专为 AI Agent 设计的结构化搜索 API
  *      - 返回 JSON：{ answer, results: [{title, url, content, score}] }
  *      - 需要 API key（免费 1000 次/月，https://tavily.com 注册）

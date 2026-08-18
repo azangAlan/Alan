@@ -1,5 +1,5 @@
 // ============================================
-// Industrial Agent MongoDB 初始化脚本
+// 灵伴 AI MongoDB 初始化脚本
 // 使用方式: mongo agent_memory init-mongo.js
 // ============================================
 

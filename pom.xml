@@ -9,10 +9,10 @@
         <relativePath/>
     </parent>
     <groupId>com.qcby</groupId>
-    <artifactId>industrial-agent</artifactId>
+    <artifactId>lingban-agent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
-    <name>industrial-agent</name>
-    <description>Industrial Grade AI Agent Framework</description>
+    <name>lingban-agent</name>
+    <description>灵伴 AI - 通用智能体对话平台</description>
 
     <properties>
         <java.version>17</java.version>

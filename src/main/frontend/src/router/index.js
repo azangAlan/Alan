@@ -85,7 +85,7 @@ router.beforeEach((to, from, next) => {
 // 页面标题
 router.afterEach((to) => {
   if (to.meta?.title) {
-    try { document.title = to.meta.title + ' · Industrial Agent' } catch (e) {}
+    try { document.title = to.meta.title + ' · 灵伴 AI' } catch (e) {}
   }
 })
 
